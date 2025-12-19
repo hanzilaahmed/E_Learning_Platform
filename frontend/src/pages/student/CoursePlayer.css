@@ -1,0 +1,139 @@
+.course-player {
+    display: flex;
+    height: calc(100vh - 70px);
+    /* Subtract navbar height */
+    overflow: hidden;
+}
+
+/* Sidebar */
+.player-sidebar {
+    width: 350px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+}
+
+.player-section-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.player-section-header {
+    padding: var(--spacing-md);
+    background: rgba(30, 39, 73, 0.5);
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.player-lesson-list {
+    display: none;
+}
+
+.player-lesson-list.open {
+    display: block;
+}
+
+.player-lesson-item {
+    display: flex;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    gap: var(--spacing-sm);
+    align-items: center;
+    border-left: 3px solid transparent;
+}
+
+.player-lesson-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.player-lesson-item.active {
+    background: rgba(0, 243, 255, 0.1);
+    border-left-color: var(--neon-blue);
+}
+
+.player-lesson-item.completed .lesson-checkbox {
+    border-color: var(--neon-green);
+    background: var(--neon-green);
+}
+
+.lesson-checkbox {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--text-muted);
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* Main Content */
+.player-content {
+    flex: 1;
+    overflow-y: auto;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    width: 100%;
+}
+
+.quiz-question-card {
+    background: var(--bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.quiz-option {
+    display: block;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quiz-option:hover {
+    border-color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.05);
+}
+
+.quiz-option.selected {
+    border-color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.lesson-info {
+    padding: var(--spacing-lg);
+    color: white;
+}
+
+.lesson-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-md);
+}
